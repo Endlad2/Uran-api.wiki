@@ -19,6 +19,31 @@ POST /configure?app_id=12345678&app_hash=abcdef1234567890
 {"status": "success", "message": "Configuration saved"}
 ```
 
+### `GET /test/configure`
+**Описание:** Проверяет наличие и корректность конфигурационного файла tg_config.ini. Возвращает true, если файл существует, содержит секцию Telegram, а api_id и api_hash заполнены корректными значениями (не являются заглушками YOUR_API_ID/YOUR_API_HASH).
+
+**Параметры:** нет
+
+**Пример запроса:**
+```
+GET /test/configure
+```
+
+**Ответ (конфигурация не настроена):**
+```json
+{
+  "status": false,
+  "message": "Configuration not filled or contains placeholder values"
+}
+```
+
+**Ответ (конфигурация настроена корректно):**
+```json
+{
+  "status": true,
+  "message": "Configuration is valid"
+}
+```
 ---
 
 ### `GET /login/tel`
